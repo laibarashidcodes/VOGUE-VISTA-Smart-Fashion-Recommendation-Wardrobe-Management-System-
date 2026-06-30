@@ -1,0 +1,242 @@
+/* =============================================================
+   css/history.css — Vogue Vista Premium History Theme
+   ============================================================= */
+
+/* BODY BACKGROUND */
+
+body{
+
+  font-family:'Outfit',sans-serif;
+
+  min-height:100vh;
+
+  color:#ffffff;
+
+  background:
+  linear-gradient(
+  rgba(30,0,12,0.45),
+  rgba(30,0,12,0.45)),
+
+  url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1920&auto=format&fit=crop');
+
+  background-size:cover;
+
+  background-position:center;
+
+  background-repeat:no-repeat;
+
+  background-attachment:fixed;
+}
+
+/* NAVBAR */
+
+nav{
+
+  width:100%;
+
+  padding:22px 40px;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  background:rgba(35,5,15,0.78);
+
+  backdrop-filter:blur(14px);
+
+  border-bottom:1px solid #000000;
+
+  box-shadow:0 4px 20px rgba(0,0,0,0.35);
+
+  position:sticky;
+
+  top:0;
+
+  z-index:100;
+}
+
+/* HISTORY LIST */
+
+.history-list{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:1.4rem;
+
+  padding:20px 0;
+}
+
+/* CARD */
+
+.history-card{
+
+  background:rgba(255,255,255,0.10);
+
+  backdrop-filter:blur(14px);
+
+  border-radius:28px;
+
+  padding:1.4rem 1.7rem;
+
+  border:1px solid rgba(255,255,255,0.12);
+
+  box-shadow:0 12px 35px rgba(0,0,0,0.25);
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  gap:1rem;
+
+  transition:0.3s ease;
+}
+
+.history-card:hover{
+
+  transform:translateY(-4px);
+
+  box-shadow:0 18px 40px rgba(0,0,0,0.35);
+}
+
+/* EVENT BADGE */
+
+.history-card .event-badge{
+
+  background:linear-gradient(
+  135deg,
+  #a8325f,
+  #d86c8d);
+
+  color:#ffffff;
+
+  border-radius:30px;
+
+  padding:0.45rem 1rem;
+
+  font-size:0.78rem;
+
+  font-weight:700;
+
+  text-transform:capitalize;
+
+  letter-spacing:0.5px;
+}
+
+/* LEFT CONTENT */
+
+.history-card .card-left{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:0.45rem;
+}
+
+/* RIGHT CONTENT */
+
+.history-card .card-right{
+
+  font-size:0.82rem;
+
+  color:rgba(255,255,255,0.78);
+
+  white-space:nowrap;
+}
+
+/* META */
+
+.history-card .meta{
+
+  font-size:0.9rem;
+
+  color:rgba(255,255,255,0.82);
+
+  line-height:1.6;
+}
+
+/* SKIN TONE PILL */
+
+.history-card .tone-pill{
+
+  display:inline-block;
+
+  background:rgba(255,255,255,0.10);
+
+  border:1px solid rgba(255,255,255,0.18);
+
+  border-radius:30px;
+
+  padding:0.2rem 0.8rem;
+
+  font-size:0.75rem;
+
+  color:#ffffff;
+
+  backdrop-filter:blur(8px);
+}
+
+/* HEADING */
+
+.section-header{
+
+  text-align:center;
+
+  margin:40px 0 30px;
+}
+
+.section-header h2{
+
+  font-size:58px;
+
+  color:#ffffff;
+
+  font-family:'Playfair Display',serif;
+
+  margin-bottom:10px;
+
+  text-shadow:0 5px 18px rgba(0,0,0,0.35);
+}
+
+.section-header p{
+
+  color:rgba(255,255,255,0.85);
+
+  font-size:16px;
+
+  max-width:700px;
+
+  margin:auto;
+
+  line-height:1.7;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+  .history-card{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+  }
+
+  .history-card .card-right{
+
+    white-space:normal;
+  }
+
+  .section-header h2{
+
+    font-size:40px;
+  }
+}

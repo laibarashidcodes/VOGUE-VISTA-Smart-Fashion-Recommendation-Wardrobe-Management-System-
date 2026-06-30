@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vogue Vista — History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="global.css"/>
+  <link rel="stylesheet" href="nav.css"/>
+  <link rel="stylesheet" href="history.css"/>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="recommend.html">Vogue<span>Vista</span></a>
+  <button class="nav-toggle" id="nav-toggle">☰</button>
+  <div class="nav-links">
+    <span id="nav-username"></span>
+    <a href="recommend.html" data-page="recommend.html">Recommend</a>
+    <a href="catalog.html"   data-page="catalog.html">Catalog</a>
+    <a href="wardrobe.html"  data-page="wardrobe.html">My Wardrobe</a>
+    <a href="history.html"   data-page="history.html">History</a>
+    <a href="#" class="btn-nav-logout" onclick="logout(); return false;">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="section-header">
+    <h2>Outfit History</h2>
+    <p>Your last 20 recommendations</p>
+  </div>
+
+  <div class="alert" id="history-alert"></div>
+  <div class="history-list" id="history-list"></div>
+</div>
+
+<script src="Auth.js"></script>
+<script>
+(async () => { await requireLogin(); initNav("history.html"); loadHistory(); })();
+
+async function loadHistory() {
+  try {
+    const res     = await apiFetch("/history");
+    const records = await res.json();
+
+    const list = document.getElementById("history-list");
+
+    if (!records.length) {
+      list.innerHTML = `<div class="empty-state">
+        <div class="icon">📋</div>
+        <p>No history yet.<br/>Get your first outfit recommendation!</p>
+      </div>`;
+      return;
+    }
+
+    list.innerHTML = records.map(r => {
+      const date = new Date(r.recommended_at).toLocaleDateString("en-GB", {
+        day: "numeric", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+      return `
+        <div class="history-card">
+          <div class="card-left">
+            <div>
+              <span class="event-badge">${r.event_type}</span>
+              ${r.skin_tone_used ? `<span class="tone-pill">🎨 ${r.skin_tone_used} tone</span>` : ""}
+            </div>
+            <div class="meta">
+              📍 ${r.city_searched || "—"} &nbsp;·&nbsp;
+              🌡️ ${r.weather_temp_c}°C &nbsp;·&nbsp;
+              ${r.weather_desc || ""}
+            </div>
+          </div>
+          <div class="card-right">${date}</div>
+        </div>
+      `;
+    }).join("");
+
+  } catch {
+    showAlert("history-alert", "Could not load history. Is Flask running?");
+  }
+}
+</script>
+</body>
+</html>

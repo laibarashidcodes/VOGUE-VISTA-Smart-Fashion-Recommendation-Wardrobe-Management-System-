@@ -1,0 +1,217 @@
+/* =============================================================
+   css/global.css  —  Shared variables, reset, fonts, nav, cards
+   Linked by every HTML page.
+   ============================================================= */
+
+/* Google Fonts are loaded in each HTML <head>. No download needed. */
+
+/* ── CSS VARIABLES — change colors here to restyle the whole site ── */
+:root {
+  --bg:          #F7F4EF;      /* warm off-white */
+  --surface:     #FFFFFF;
+  --accent:      #2C3E2D;      /* deep forest green */
+  --accent2:     #C8A96E;      /* warm gold */
+  --text:        #1A1A1A;
+  --text-muted:  #7A7A7A;
+  --border:      #E8E2D9;
+  --danger:      #C0392B;
+  --success:     #27AE60;
+  --info:        #2D5BCD;
+  --radius:      14px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.07);
+  --nav-height:  64px;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+/* ── SECTION HEADER ── */
+.section-header { margin-bottom: 2rem; }
+.section-header h2 { font-size: 2rem; margin-bottom: 0.3rem; }
+.section-header p  { color: var(--text-muted); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  text-align: center;
+  text-decoration: none;
+}
+.btn-primary  { background: var(--accent);  color: #fff; }
+.btn-primary:hover  { background: #1e2e1f; }
+.btn-gold     { background: var(--accent2); color: #1A1A1A; }
+.btn-gold:hover     { background: #b8945a; }
+.btn-outline  { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+.btn-outline:hover  { border-color: var(--accent); color: var(--accent); }
+.btn-danger   { background: var(--danger); color: #fff; }
+.btn-danger:hover   { background: #a02520; }
+.btn-full     { width: 100%; }
+.btn-sm       { padding: 0.4rem 0.9rem; font-size: 0.82rem; }
+
+/* ── FORMS ── */
+.form-group   { margin-bottom: 1.2rem; }
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+}
+input, select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus { border-color: var(--accent); }
+
+/* ── ALERTS ── */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  display: none;
+}
+.alert.show    { display: block; }
+.alert-error   { background:#FDECEA; color:var(--danger); border:1px solid #F5C6C2; }
+.alert-success { background:#EAF7EE; color:var(--success); border:1px solid #C2EDD0; }
+.alert-info    { background:#EEF4FF; color:var(--info);    border:1px solid #C2D5F5; }
+
+/* ── SPINNER ── */
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+  margin: 1rem auto;
+}
+.spinner.show { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+  grid-column: 1 / -1;
+}
+.empty-state .icon { font-size: 3rem; margin-bottom: 0.8rem; }
+
+/* ── COLOR DOT ── */
+.color-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: inline-block;
+}
+
+/* ── TAG CHIP ── */
+.tag {
+  display: inline-block;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 2px 2px 0 0;
+}
+
+/* ── ITEM / OUTFIT CARDS ── */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+.item-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem;
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.2s;
+}
+.item-card:hover { transform: translateY(-3px); }
+.item-card .item-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--bg);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+/* ── PLACEHOLDER shown when no image provided ── */
+.item-card .img-placeholder {
+  width: 100%;
+  height: 160px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 2px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+.item-card .color-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 4px;
+  margin-bottom: 0.3rem;
+}
+.item-card h4     { font-size: 0.95rem; font-family:'DM Sans',sans-serif; font-weight:600; }
+.item-card .meta  { font-size: 0.8rem;  color: var(--text-muted); line-height: 1.6; }
+.item-card .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem; }
+
+/* ── FILTERS ROW ── */
+.filters {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  align-items: flex-end;
+}
+.filters .form-group { margin-bottom: 0; flex: 1; min-width: 160px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .container { padding: 1.5rem 1rem; }
+  .section-header h2 { font-size: 1.5rem; }
+}

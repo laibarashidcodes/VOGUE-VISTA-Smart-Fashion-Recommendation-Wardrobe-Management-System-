@@ -1,0 +1,323 @@
+/* =============================================================
+   css/recommend.css  —  Styles for recommend.html only
+   ============================================================= */
+
+:root {
+  --accent: #c5a059;
+  --surface: rgba(255, 255, 255, 0.95);
+  --bg: #f4f4f4;
+  --text: #222;
+  --text-muted: #666;
+  --border: #eee;
+  --radius: 15px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* BODY BACKGROUND */
+body {
+  font-family: 'Outfit', 'DM Sans', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1920&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ── NAVIGATION BAR ── */
+nav {
+  width: 100%;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  text-decoration: none;
+  color: #222;
+  font-weight: 700;
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #444;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+/* ── Input form row ── */
+.recommend-form {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.recommend-form .form-group {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input, select {
+  padding: 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.btn-gold {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-gold:hover {
+  background: #b08e4f;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+}
+
+/* ── Weather badge ── */
+.weather-badge {
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1.4rem 2rem;
+  margin-bottom: 2rem;
+  display: none;
+  align-items: center;
+  gap: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.weather-badge.show {
+  display: flex;
+}
+
+.weather-temp {
+  font-size: 2.8rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+
+.weather-info h3 {
+  font-size: 1.2rem;
+}
+
+.weather-info p {
+  opacity: 0.8;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+/* ── Compatibility note ── */
+.compat-note {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  display: none;
+  font-style: italic;
+  border-left: 5px solid var(--accent);
+}
+
+.compat-note.show {
+  display: block;
+}
+
+/* ── Outfit cards ── */
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.outfit-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.outfit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.outfit-card .card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.outfit-card .card-img-placeholder {
+  width: 100%;
+  height: 200px;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.outfit-card .card-body {
+  padding: 1.2rem;
+}
+
+.outfit-card .cat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.outfit-card .item-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.outfit-card .item-color {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tag {
+  display: inline-block;
+  background: #f0f0f0;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  margin-top: 8px;
+  margin-right: 5px;
+  font-weight: 600;
+}
+
+/* ── Skin tone selector ── */
+.skin-tones {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.tone-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tone-btn:hover {
+  transform: scale(1.15);
+}
+
+.tone-btn.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+}
+
+@media (max-width: 850px) {
+  .recommend-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .recommend-form .form-group {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-header h2 {
+    font-size: 32px;
+  }
+  .weather-badge {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+}

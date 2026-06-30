@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vogue Vista — Catalog</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="global.css"/>
+  <link rel="stylesheet" href="nav.css"/>
+
+  <!-- SAME CODE — ONLY BACKGROUND + UI THEME UPDATED -->
+  <style>
+
+    body{
+      font-family:'DM Sans',sans-serif;
+      min-height:100vh;
+
+      background:
+      linear-gradient(
+      rgba(35,10,18,0.45),
+      rgba(20,5,10,0.55)),
+
+      url('https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1974&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-attachment:fixed;
+    }
+
+    .container{
+      max-width:1300px;
+      margin:auto;
+      padding:40px 25px 70px;
+    }
+
+    /* NAVBAR */
+    nav{
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,0.12);
+    }
+
+    .nav-logo{
+      font-size:34px;
+      font-family:'Playfair Display',serif;
+      color:#fff;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    .nav-logo span{
+      color:#f0b6c8;
+    }
+
+    .nav-links a{
+      color:#fff;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#f0b6c8;
+    }
+
+    .btn-nav-logout{
+      background:linear-gradient(135deg,#a8325f,#7c1738);
+      color:#fff !important;
+      padding:10px 18px;
+      border-radius:30px;
+    }
+
+    /* HEADER */
+    .section-header{
+      text-align:center;
+      margin-bottom:35px;
+    }
+
+    .section-header h2{
+      font-size:62px;
+      color:white;
+      font-family:'Playfair Display',serif;
+      margin-bottom:10px;
+      text-shadow:0 6px 20px rgba(0,0,0,0.35);
+    }
+
+    .section-header p{
+      color:#f3dce3;
+      font-size:17px;
+    }
+
+    /* FILTERS */
+    .filters{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(15px);
+
+      padding:28px;
+      border-radius:28px;
+
+      margin-bottom:35px;
+
+      box-shadow:0 12px 35px rgba(0,0,0,0.22);
+    }
+
+    .form-group{
+      flex:1;
+      min-width:220px;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:10px;
+      color:white;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .form-group select{
+      width:100%;
+      padding:16px;
+      border:none;
+      outline:none;
+      border-radius:16px;
+
+      background:rgba(255,255,255,0.88);
+      color:#222;
+
+      font-size:15px;
+    }
+
+    .form-group select:focus{
+      box-shadow:0 0 0 4px rgba(240,182,200,0.35);
+    }
+
+    /* GRID */
+    .items-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:28px;
+    }
+
+    /* CARD */
+    .item-card{
+      background:rgba(255,255,255,0.14);
+      backdrop-filter:blur(18px);
+
+      border-radius:28px;
+      overflow:hidden;
+
+      box-shadow:0 18px 45px rgba(0,0,0,0.25);
+
+      transition:0.35s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .item-card:hover{
+      transform:translateY(-8px) scale(1.01);
+      box-shadow:0 25px 55px rgba(0,0,0,0.32);
+    }
+
+    /* IMAGE */
+    .item-img{
+      width:100%;
+      height:290px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .img-placeholder{
+      width:100%;
+      height:290px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:70px;
+
+      background:linear-gradient(
+      135deg,
+      #5e1029,
+      #9b3158);
+
+      color:white;
+    }
+
+    /* COLOR BAR */
+    .color-bar{
+      height:6px;
+      width:100%;
+    }
+
+    /* CARD TEXT */
+    .item-card h4{
+      padding:18px 22px 8px;
+      font-size:22px;
+      color:white;
+      font-family:'Playfair Display',serif;
+    }
+
+    .meta{
+      padding:0 22px 20px;
+      color:#f2dbe3;
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    /* BUTTONS */
+    .actions{
+      padding:0 22px 24px;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn-primary{
+      width:100%;
+      padding:14px;
+
+      border-radius:14px;
+
+      background:linear-gradient(
+      135deg,
+      #c44569,
+      #7c1738);
+
+      color:white;
+
+      font-size:15px;
+      font-weight:700;
+
+      box-shadow:0 10px 25px rgba(124,23,56,0.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      opacity:0.95;
+    }
+
+    /* ALERT */
+    .alert{
+      display:none;
+      padding:15px 18px;
+      border-radius:14px;
+      margin-bottom:22px;
+
+      background:#ffe4ea;
+      color:#8b1e3f;
+    }
+
+    .alert.show{
+      display:block;
+    }
+
+    /* SPINNER */
+    .spinner{
+      display:none;
+    }
+
+    .spinner.show{
+      display:block;
+
+      width:60px;
+      height:60px;
+
+      margin:35px auto;
+
+      border:5px solid rgba(255,255,255,0.3);
+      border-top:5px solid #f0b6c8;
+
+      border-radius:50%;
+
+      animation:spin 1s linear infinite;
+    }
+
+    @keyframes spin{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    /* EMPTY STATE */
+    .empty-state{
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(15px);
+
+      border-radius:28px;
+
+      padding:50px;
+      text-align:center;
+
+      color:white;
+
+      box-shadow:0 15px 40px rgba(0,0,0,0.20);
+    }
+
+    .empty-state .icon{
+      font-size:60px;
+      margin-bottom:14px;
+    }
+
+    /* MOBILE */
+    @media(max-width:900px){
+
+      .filters{
+        flex-direction:column;
+      }
+
+      .section-header h2{
+        font-size:46px;
+      }
+    }
+
+    @media(max-width:650px){
+
+      .section-header h2{
+        font-size:36px;
+      }
+
+      .filters{
+        padding:22px;
+      }
+
+      .item-img,
+      .img-placeholder{
+        height:240px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ── NAV (same block on every app page) ── -->
+<nav>
+  <a class="nav-logo" href="recommend.html">Vogue<span>Vista</span></a>
+
+  <button class="nav-toggle" id="nav-toggle">☰</button>
+
+  <div class="nav-links">
+    <span id="nav-username"></span>
+
+    <a href="recommend.html" data-page="recommend.html">Recommend</a>
+
+    <a href="catalog.html" data-page="catalog.html">Catalog</a>
+
+    <a href="wardrobe.html" data-page="wardrobe.html">My Wardrobe</a>
+
+    <a href="history.html" data-page="history.html">History</a>
+
+    <a href="#" class="btn-nav-logout" onclick="logout(); return false;">Logout</a>
+  </div>
+</nav>
+
+<!-- ─────────────────────────────────────────── -->
+
+<div class="container">
+
+  <div class="section-header">
+    <h2>Clothing Catalog</h2>
+    <p>Browse all 90+ items — add any to your personal wardrobe</p>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+
+    <div class="form-group">
+      <label for="cat-filter">Category</label>
+
+      <select id="cat-filter" onchange="loadCatalog()">
+        <option value="">All Categories</option>
+        <option>Top</option>
+        <option>Bottom</option>
+        <option>Outerwear</option>
+        <option>Footwear</option>
+        <option>Accessory</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="style-filter">Style</label>
+
+      <select id="style-filter" onchange="loadCatalog()">
+        <option value="">All Styles</option>
+        <option value="casual">Casual</option>
+        <option value="formal">Formal</option>
+        <option value="party">Party</option>
+        <option value="office">Office</option>
+        <option value="outdoor">Outdoor</option>
+        <option value="sport">Sport</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="alert" id="catalog-alert"></div>
+
+  <div class="spinner" id="cat-spinner"></div>
+
+  <div class="items-grid" id="catalog-grid"></div>
+
+</div>
+
+<script src="Auth.js"></script>
+
+<script>
+/* =============================================================
+   catalog.html — Page Script
+   ============================================================= */
+(async () => { await requireLogin(); initNav("catalog.html"); loadCatalog(); })();
+
+async function loadCatalog() {
+
+  const cat   = document.getElementById("cat-filter").value;
+  const style = document.getElementById("style-filter").value;
+
+  document.getElementById("cat-spinner").classList.add("show");
+  document.getElementById("catalog-grid").innerHTML = "";
+
+  const params = new URLSearchParams();
+
+  if (cat)   params.append("category", cat);
+  if (style) params.append("style", style);
+
+  try {
+
+    const res   = await apiFetch("/items?" + params);
+    const items = await res.json();
+
+    document.getElementById("cat-spinner").classList.remove("show");
+
+    const grid = document.getElementById("catalog-grid");
+
+    if (!items.length) {
+
+      grid.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🔍</div>
+        <p>No items match those filters.</p>
+      </div>`;
+
+      return;
+    }
+
+    items.forEach(item => {
+
+      const imgSection = item.image_filename
+
+        ? `<img class="item-img"
+             src="images/clothes/${item.image_filename}"
+             alt="${item.item_name}"
+             onerror="this.style.display='none';
+             this.nextElementSibling.style.display='flex'">`
+
+          + `<div class="img-placeholder" style="display:none">👗</div>`
+
+        : `<div class="img-placeholder">👗</div>`;
+
+      grid.innerHTML += `
+        <div class="item-card">
+
+          ${imgSection}
+
+          <div class="color-bar"
+               style="background:${item.color_hex}">
+          </div>
+
+          <h4>${item.item_name}</h4>
+
+          <div class="meta">
+
+            <strong>${item.category_name}</strong>
+            · ${item.color_name}<br/>
+
+            ${item.style_type}
+            · ${item.fabric_weight}<br/>
+
+            Suits ${item.min_temp_c}°C – ${item.max_temp_c}°C
+
+            ${item.is_waterproof ? "· ☂ Waterproof" : ""}
+
+          </div>
+
+          <div class="actions">
+
+            <button class="btn btn-primary btn-sm"
+                    id="add-btn-${item.item_id}"
+                    onclick="addToWardrobe(${item.item_id})">
+
+              + Wardrobe
+
+            </button>
+
+          </div>
+
+        </div>
+      `;
+    });
+
+  } catch {
+
+    document.getElementById("cat-spinner").classList.remove("show");
+
+    showAlert(
+      "catalog-alert",
+      "Could not load items. Is Flask running?"
+    );
+  }
+}
+
+async function addToWardrobe(itemId) {
+
+  const btn = document.getElementById("add-btn-" + itemId);
+
+  btn.disabled = true;
+  btn.textContent = "Adding...";
+
+  try {
+
+    const res = await apiFetch(
+      "/wardrobe",
+      {
+        method: "POST",
+        body: { item_id: itemId }
+      }
+    );
+
+    const data = await res.json();
+
+    if (res.ok) {
+
+      btn.textContent = "✓ Added";
+      btn.style.background = "#2ecc71";
+
+    } else {
+
+      btn.disabled = false;
+      btn.textContent = "+ Wardrobe";
+
+      showAlert(
+        "catalog-alert",
+        data.error || "Could not add item.",
+        "error"
+      );
+    }
+
+  } catch {
+
+    btn.disabled = false;
+    btn.textContent = "+ Wardrobe";
+
+    showAlert(
+      "catalog-alert",
+      "Server error.",
+      "error"
+    );
+  }
+}
+</script>
+
+</body>
+</html>

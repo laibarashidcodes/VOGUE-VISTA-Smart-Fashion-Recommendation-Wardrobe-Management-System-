@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vogue Vista — My Wardrobe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="global.css"/>
+  <link rel="stylesheet" href="nav.css"/>
+  <link rel="stylesheet" href="wardrobe.css"/>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+  <a class="nav-logo" href="recommend.html">
+    Vogue<span>Vista</span>
+  </a>
+
+  <button class="nav-toggle" id="nav-toggle">
+    ☰
+  </button>
+
+  <div class="nav-links">
+
+    <span id="nav-username"></span>
+
+    <a href="recommend.html" data-page="recommend.html">
+      Recommend
+    </a>
+
+    <a href="catalog.html" data-page="catalog.html">
+      Catalog
+    </a>
+
+    <a href="wardrobe.html" data-page="wardrobe.html">
+      My Wardrobe
+    </a>
+
+    <a href="history.html" data-page="history.html">
+      History
+    </a>
+
+    <a href="#" class="btn-nav-logout" onclick="logout(); return false;">
+      Logout
+    </a>
+
+  </div>
+
+</nav>
+
+<!-- MAIN CONTAINER -->
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="section-header">
+
+    <h2>
+      My Wardrobe ✦
+    </h2>
+
+    <p>
+      Your saved fashion collection — curated beautifully for your style journey.
+    </p>
+
+  </div>
+
+  <!-- ALERT -->
+
+  <div class="alert" id="wardrobe-alert"></div>
+
+  <!-- LOADER -->
+
+  <div class="spinner" id="wardrobe-spinner"></div>
+
+  <!-- GRID -->
+
+  <div class="items-grid" id="wardrobe-grid"></div>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script src="Auth.js"></script>
+
+<script>
+
+/* =============================================================
+   wardrobe.html — Vogue Vista Script
+   ============================================================= */
+
+(async () => {
+
+  await requireLogin();
+
+  initNav("wardrobe.html");
+
+  loadWardrobe();
+
+})();
+
+/* LOAD WARDROBE */
+
+async function loadWardrobe() {
+
+  document
+  .getElementById("wardrobe-spinner")
+  .classList.add("show");
+
+  document
+  .getElementById("wardrobe-grid")
+  .innerHTML = "";
+
+  try {
+
+    const res =
+    await apiFetch("/wardrobe");
+
+    const items =
+    await res.json();
+
+    document
+    .getElementById("wardrobe-spinner")
+    .classList.remove("show");
+
+    const grid =
+    document.getElementById("wardrobe-grid");
+
+    /* EMPTY */
+
+    if (!items.length) {
+
+      grid.innerHTML = `
+
+      <div class="empty-state">
+
+        <div class="icon">
+          👗
+        </div>
+
+        <p>
+          Your wardrobe is empty.<br/>
+          Explore the catalog and add your favorite outfits.
+        </p>
+
+      </div>
+      `;
+
+      return;
+    }
+
+    /* CARDS */
+
+    items.forEach(item => {
+
+      const imgSection = item.image_filename
+
+      ? `<img class="item-img"
+              src="images/clothes/${item.image_filename}"
+              alt="${item.item_name}"
+              onerror="this.style.display='none';
+              this.nextElementSibling.style.display='flex'">
+
+         <div class="img-placeholder"
+              style="display:none">
+              👗
+         </div>`
+
+      : `<div class="img-placeholder">
+            👗
+         </div>`;
+
+      grid.innerHTML += `
+
+      <div class="item-card"
+           id="card-${item.item_id}">
+
+        ${imgSection}
+
+        <div class="color-bar"
+             style="background:${item.color_hex}">
+        </div>
+
+        <h4>
+          ${item.item_name}
+        </h4>
+
+        <div class="meta">
+
+          <strong>
+            ${item.category_name}
+          </strong>
+
+          · ${item.color_name}<br/>
+
+          ${item.style_type}
+          · ${item.fabric_weight}
+
+          ${item.is_waterproof
+            ? "· ☂ Waterproof"
+            : ""}
+
+        </div>
+
+        <div class="actions">
+
+          <button class="btn-danger"
+                  onclick="removeFromWardrobe(${item.item_id})">
+
+            Remove
+
+          </button>
+
+        </div>
+
+      </div>
+      `;
+    });
+
+  }
+
+  catch {
+
+    document
+    .getElementById("wardrobe-spinner")
+    .classList.remove("show");
+
+    showAlert(
+      "wardrobe-alert",
+      "Could not load wardrobe."
+    );
+  }
+}
+
+/* REMOVE ITEM */
+
+async function removeFromWardrobe(itemId) {
+
+  if (!confirm("Remove this item from your wardrobe?"))
+  return;
+
+  try {
+
+    const res = await apiFetch(
+      "/wardrobe/" + itemId,
+      { method:"DELETE" }
+    );
+
+    if (res.ok) {
+
+      const card =
+      document.getElementById(
+        "card-" + itemId
+      );
+
+      if (card) {
+
+        card.style.transition =
+        "opacity 0.3s, transform 0.3s";
+
+        card.style.opacity = "0";
+
+        card.style.transform = "scale(0.95)";
+
+        setTimeout(() => {
+
+          card.remove();
+
+        }, 350);
+      }
+    }
+
+    else {
+
+      const d = await res.json();
+
+      showAlert(
+        "wardrobe-alert",
+        d.error || "Could not remove item."
+      );
+    }
+  }
+
+  catch {
+
+    showAlert(
+      "wardrobe-alert",
+      "Server error."
+    );
+  }
+}
+
+</script>
+
+</body>
+</html>

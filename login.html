@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vogue Vista | Login</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* BODY */
+body{
+  font-family:'Outfit',sans-serif;
+  min-height:100vh;
+
+  background:
+  linear-gradient(
+  rgba(0,0,0,0.30),
+  rgba(0,0,0,0.30)),
+
+  url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1920&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+/* CONTAINER */
+.container{
+  width:100%;
+  max-width:1200px;
+  display:grid;
+  grid-template-columns:1fr 450px;
+  gap:60px;
+  align-items:center;
+}
+
+/* LEFT SECTION */
+.left-section h1{
+  font-size:78px;
+  color:#ffffff;
+  line-height:1.05;
+  font-family:'Cormorant Garamond',serif;
+  margin-bottom:22px;
+  text-shadow:0 6px 18px rgba(0,0,0,0.35);
+}
+
+.left-section h1 span{
+  color:#ffd4e8;
+}
+
+.description{
+  color:rgba(255,255,255,0.88);
+  line-height:1.9;
+  font-size:17px;
+  max-width:580px;
+}
+
+.tagline{
+  margin-top:28px;
+  display:inline-block;
+  padding:14px 24px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.14);
+  backdrop-filter:blur(10px);
+  color:#ffffff;
+  font-size:15px;
+}
+
+/* LOGIN CARD */
+.login-card{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:30px;
+  padding:42px;
+  box-shadow:0 18px 45px rgba(0,0,0,0.28);
+}
+
+.login-card h2{
+  text-align:center;
+  font-size:42px;
+  color:#ffffff;
+  font-family:'Cormorant Garamond',serif;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  color:rgba(255,255,255,0.78);
+  margin-bottom:12px;
+  font-size:15px;
+}
+
+.confidence{
+  text-align:center;
+  color:#ffd4e8;
+  font-size:15px;
+  margin-bottom:28px;
+}
+
+/* INPUTS */
+.input-group{
+  margin-bottom:18px;
+}
+
+.input-group label{
+  display:block;
+  margin-bottom:8px;
+  color:#ffffff;
+  font-weight:500;
+}
+
+.input-group input{
+  width:100%;
+  padding:15px 16px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.10);
+  color:#ffffff;
+  outline:none;
+  font-size:15px;
+}
+
+.input-group input::placeholder{
+  color:rgba(255,255,255,0.65);
+}
+
+/* BUTTON */
+.login-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg,#c14f72,#e08aa5);
+  color:#ffffff;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.login-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* SIGNUP */
+.signup{
+  text-align:center;
+  margin-top:18px;
+  color:rgba(255,255,255,0.85);
+  font-size:14px;
+}
+
+.signup a{
+  color:#ffd4e8;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.signup a:hover{
+  text-decoration:underline;
+}
+
+/* ALERT */
+.alert{
+  display:none;
+  margin-top:16px;
+  padding:12px 15px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.12);
+  color:#ffffff;
+  text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+  .container{
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .left-section{
+    text-align:center;
+  }
+
+  .left-section h1{
+    font-size:54px;
+  }
+}
+
+@media(max-width:600px){
+  body{padding:20px;}
+
+  .login-card{padding:28px;}
+
+  .left-section h1{font-size:42px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left-section">
+    <h1>Dress with <span>Confidence.</span></h1>
+
+    <p class="description">
+      Vogue Vista is a smart outfit recommendation system that helps users discover stylish outfit combinations based on weather, events, and personal fashion preferences.
+    </p>
+
+    <div class="tagline">
+      Smart Fashion • Elegant Style • Perfect Recommendations
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="login-card">
+
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to continue your fashion journey</p>
+
+    <div class="confidence">Vogue Vista Fashion Recommender</div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••">
+    </div>
+
+    <button class="login-btn" onclick="login()">
+      Log In
+    </button>
+
+    <p id="msg" class="alert"></p>
+
+    <!-- SIGN UP -->
+    <p class="signup">
+      Don’t have an account? 
+      <a href="signup.html">Sign Up</a>
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+// API BASE
+const API_BASE = "http://localhost:5000/api";
+
+// LOGIN FUNCTION
+async function login(){
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let msg = document.getElementById("msg");
+
+  if(email === "" || password === ""){
+    msg.style.display = "block";
+    msg.innerText = "Please fill all fields!";
+    return;
+  }
+
+  try {
+    const res = await fetch(API_BASE + "/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if(!res.ok){
+      msg.style.display = "block";
+      msg.innerText = data.error || "Login failed!";
+      return;
+    }
+
+    // Save token and username using the same keys as Auth.js
+    localStorage.setItem("ss_token", data.token);
+    localStorage.setItem("ss_username", data.username);
+
+    // Redirect to next page
+    window.location.href = "choose.html";
+  } catch (err) {
+    msg.style.display = "block";
+    msg.innerText = "Cannot connect to server!";
+  }
+}
+
+// Enter key support
+document.addEventListener("keydown", e => {
+  if(e.key === "Enter") login();
+});
+
+</script>
+
+</body>
+</html>

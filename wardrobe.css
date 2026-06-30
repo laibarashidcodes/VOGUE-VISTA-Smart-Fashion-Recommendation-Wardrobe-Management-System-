@@ -1,0 +1,412 @@
+/* =============================================================
+   wardrobe.css — Vogue Vista Premium Theme
+   ============================================================= */
+
+/* BODY */
+
+body{
+
+  font-family:'DM Sans',sans-serif;
+
+  min-height:100vh;
+
+  background:
+  linear-gradient(
+  rgba(25,10,15,0.45),
+  rgba(25,10,15,0.45)),
+
+  url('file_00000000bbf07206a36bfc4069a68549');
+
+  background-size:cover;
+
+  background-position:center;
+
+  background-repeat:no-repeat;
+
+  background-attachment:fixed;
+
+  color:white;
+}
+
+/* CONTAINER */
+
+.container{
+
+  max-width:1280px;
+
+  margin:auto;
+
+  padding:45px 25px 70px;
+}
+
+/* NAVIGATION */
+
+nav{
+
+  width:100%;
+
+  padding:22px 40px;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  background:rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(14px);
+
+  border-bottom:1px solid rgba(255,255,255,0.12);
+
+  position:sticky;
+
+  top:0;
+
+  z-index:100;
+}
+
+/* LOGO */
+
+.nav-logo{
+
+  font-size:34px;
+
+  font-family:'Playfair Display',serif;
+
+  color:white;
+
+  text-decoration:none;
+
+  font-weight:700;
+}
+
+.nav-logo span{
+
+  color:#f4bfd7;
+}
+
+/* LINKS */
+
+.nav-links{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:18px;
+}
+
+.nav-links a{
+
+  color:white;
+
+  text-decoration:none;
+
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+
+  color:#ffd8ea;
+}
+
+/* LOGOUT */
+
+.btn-nav-logout{
+
+  padding:10px 18px;
+
+  border-radius:30px;
+
+  background:linear-gradient(
+  135deg,
+  #b04a6f,
+  #d47fa6);
+
+  color:white !important;
+
+  font-weight:600;
+}
+
+/* HEADER */
+
+.section-header{
+
+  text-align:center;
+
+  margin-bottom:45px;
+}
+
+.section-header h2{
+
+  font-size:64px;
+
+  font-family:'Playfair Display',serif;
+
+  margin-bottom:12px;
+
+  text-shadow:0 6px 20px rgba(0,0,0,0.35);
+}
+
+.section-header p{
+
+  color:#f5e9ef;
+
+  font-size:17px;
+
+  line-height:1.7;
+}
+
+/* GRID */
+
+.items-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(260px,1fr));
+
+  gap:28px;
+}
+
+/* CARD */
+
+.item-card{
+
+  background:rgba(255,255,255,0.14);
+
+  backdrop-filter:blur(16px);
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  box-shadow:0 18px 40px rgba(0,0,0,0.22);
+
+  transition:0.35s ease;
+}
+
+.item-card:hover{
+
+  transform:translateY(-6px);
+}
+
+/* IMAGE */
+
+.item-img{
+
+  width:100%;
+
+  height:280px;
+
+  object-fit:cover;
+}
+
+/* PLACEHOLDER */
+
+.img-placeholder{
+
+  width:100%;
+
+  height:280px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  font-size:65px;
+
+  background:rgba(255,255,255,0.15);
+}
+
+/* COLOR BAR */
+
+.color-bar{
+
+  width:100%;
+
+  height:7px;
+}
+
+/* CONTENT */
+
+.item-card h4{
+
+  margin:20px 20px 10px;
+
+  font-size:22px;
+
+  font-weight:700;
+}
+
+.meta{
+
+  margin:0 20px 18px;
+
+  color:#f4e9ef;
+
+  line-height:1.7;
+
+  font-size:14px;
+}
+
+/* ACTIONS */
+
+.actions{
+
+  padding:0 20px 22px;
+}
+
+/* BUTTON */
+
+.btn-danger{
+
+  border:none;
+
+  padding:12px 18px;
+
+  border-radius:14px;
+
+  background:linear-gradient(
+  135deg,
+  #c94b72,
+  #9e2f55);
+
+  color:white;
+
+  font-size:14px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.btn-danger:hover{
+
+  transform:translateY(-2px);
+
+  opacity:0.92;
+}
+
+/* ALERT */
+
+.alert{
+
+  display:none;
+
+  background:rgba(255,230,230,0.92);
+
+  color:#b42335;
+
+  padding:15px 18px;
+
+  border-radius:14px;
+
+  margin-bottom:22px;
+}
+
+.alert.show{
+
+  display:block;
+}
+
+/* SPINNER */
+
+.spinner{
+
+  display:none;
+}
+
+.spinner.show{
+
+  display:block;
+
+  width:65px;
+
+  height:65px;
+
+  margin:40px auto;
+
+  border:5px solid rgba(255,255,255,0.25);
+
+  border-top:5px solid #ffbfd8;
+
+  border-radius:50%;
+
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+  100%{
+
+    transform:rotate(360deg);
+  }
+}
+
+/* EMPTY STATE */
+
+.empty-state{
+
+  grid-column:1/-1;
+
+  background:rgba(255,255,255,0.14);
+
+  backdrop-filter:blur(15px);
+
+  border-radius:30px;
+
+  padding:55px 30px;
+
+  text-align:center;
+
+  box-shadow:0 15px 35px rgba(0,0,0,0.22);
+}
+
+.empty-state .icon{
+
+  font-size:65px;
+
+  margin-bottom:18px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .section-header h2{
+
+    font-size:48px;
+  }
+}
+
+@media(max-width:650px){
+
+  nav{
+
+    padding:18px 20px;
+  }
+
+  .nav-links{
+
+    gap:10px;
+
+    flex-wrap:wrap;
+  }
+
+  .section-header h2{
+
+    font-size:38px;
+  }
+
+  .item-img,
+  .img-placeholder{
+
+    height:240px;
+  }
+}

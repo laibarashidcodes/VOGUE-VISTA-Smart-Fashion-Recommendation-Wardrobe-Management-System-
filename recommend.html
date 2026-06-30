@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vogue Vista — Get Outfit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- Global styles first, then page-specific -->
+  <link rel="stylesheet" href="global.css"/>
+  <link rel="stylesheet" href="nav.css"/>
+  <link rel="stylesheet" href="recommend.css"/>
+</head>
+<body>
+
+<!-- ── NAVIGATION (copy this exact block into every app page) ── -->
+<nav>
+  <a class="nav-logo" href="recommend.html">Vogue<span>Vista</span></a>
+  <button class="nav-toggle" id="nav-toggle">☰</button>
+  <div class="nav-links">
+    <span id="nav-username"></span>
+    <a href="recommend.html" data-page="recommend.html">Recommend</a>
+    <a href="catalog.html"   data-page="catalog.html">Catalog</a>
+    <a href="wardrobe.html"  data-page="wardrobe.html">My Wardrobe</a>
+    <a href="history.html"   data-page="history.html">History</a>
+    <a href="#" class="btn-nav-logout" onclick="logout(); return false;">Logout</a>
+  </div>
+</nav>
+<!-- ──────────────────────────────────────────────────────────── -->
+
+<div class="container">
+  <div class="section-header">
+    <h2>Get Your Outfit ✦</h2>
+    <p>Enter your city and event — we'll match your wardrobe to the weather</p>
+  </div>
+
+  <!-- ── Input form ── -->
+  <div class="recommend-form">
+
+    <div class="form-group">
+      <label for="rec-city">City</label>
+      <input type="text" id="rec-city" placeholder="e.g. London, Karachi, Dubai"/>
+    </div>
+
+    <div class="form-group">
+      <label for="rec-event">Event Type</label>
+      <select id="rec-event">
+        <option value="">Select event...</option>
+        <option value="casual">Casual / Everyday</option>
+        <option value="formal">Formal</option>
+        <option value="party">Party / Night Out</option>
+        <option value="office">Office / Work</option>
+        <option value="outdoor">Outdoor / Adventure</option>
+        <option value="sport">Sport / Gym</option>
+      </select>
+    </div>
+
+    <!-- ── Skin Tone Selector ── -->
+    <div class="form-group">
+      <label>Skin Tone <small style="color:var(--text-muted)">(optional — helps with color suggestions)</small></label>
+      <div class="skin-tones" id="skin-tones">
+        <!--
+          Each circle is a skin tone option.
+          The background color is approximate — adjust the hex if you want.
+          The data-tone value must match what's in your skin_tone_colors DB table.
+          Click a circle to select it (adds 'selected' class).
+        -->
+        <button class="tone-btn" data-tone="fair"   style="background:#FDDBB4" title="Fair"></button>
+        <button class="tone-btn" data-tone="light"  style="background:#F0C27F" title="Light"></button>
+        <button class="tone-btn" data-tone="medium" style="background:#C68642" title="Medium"></button>
+        <button class="tone-btn" data-tone="olive"  style="background:#8D5524" title="Olive"></button>
+        <button class="tone-btn" data-tone="tan"    style="background:#7B3F00" title="Tan"></button>
+        <button class="tone-btn" data-tone="deep"   style="background:#3B1C0C" title="Deep"></button>
+      </div>
+    </div>
+
+    <button class="btn btn-gold" onclick="doRecommend()" style="flex-shrink:0">
+      Recommend ✦
+    </button>
+
+  </div>
+
+  <div class="alert" id="rec-alert"></div>
+  <div class="spinner" id="rec-spinner"></div>
+
+  <!-- ── Weather badge (shown after recommendation) ── -->
+  <div class="weather-badge" id="weather-badge">
+    <div class="weather-temp" id="w-temp"></div>
+    <div class="weather-info">
+      <h3 id="w-city"></h3>
+      <p  id="w-desc"></p>
+    </div>
+  </div>
+
+  <!-- ── Outfit result ── -->
+  <div class="outfit-result" id="outfit-result">
+    <div class="compat-note" id="compat-note"></div>
+    <div class="outfit-grid" id="outfit-grid"></div>
+  </div>
+
+</div>
+
+<!-- Load shared auth utilities FIRST -->
+<script src="Auth.js"></script>
+<script>
+/* =============================================================
+   recommend.html — Page Script
+   ============================================================= */
+
+// ── Guard: redirect to login if no token ──
+(async () => { await requireLogin(); initNav("recommend.html"); })();
+
+// ── Skin tone selection ──
+let selectedTone = "";
+document.querySelectorAll(".tone-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tone-btn").forEach(b => b.classList.remove("selected"));
+    if (selectedTone === btn.dataset.tone) {
+      // clicking same tone again deselects it
+      selectedTone = "";
+    } else {
+      btn.classList.add("selected");
+      selectedTone = btn.dataset.tone;
+    }
+  });
+});
+
+// ── Main recommend function ──
+async function doRecommend() {
+  const city      = document.getElementById("rec-city").value.trim();
+  const eventType = document.getElementById("rec-event").value;
+
+  if (!city)      return showAlert("rec-alert", "Please enter a city name.");
+  if (!eventType) return showAlert("rec-alert", "Please select an event type.");
+
+  // Show spinner, hide old results
+  document.getElementById("rec-spinner").classList.add("show");
+  document.getElementById("outfit-result").classList.remove("show");
+  document.getElementById("weather-badge").classList.remove("show");
+  document.getElementById("compat-note").classList.remove("show");
+
+  try {
+    const res = await apiFetch("/recommend", {
+      method: "POST",
+      body:   { city, event_type: eventType, skin_tone: selectedTone }
+    });
+    const data = await res.json();
+    document.getElementById("rec-spinner").classList.remove("show");
+
+    if (!res.ok) return showAlert("rec-alert", data.error || "Recommendation failed.");
+
+    // ── Weather badge ──
+    document.getElementById("w-temp").textContent = data.weather.temp_c + "°C";
+    document.getElementById("w-city").textContent = data.weather.city;
+    document.getElementById("w-desc").textContent = data.weather.description + (data.weather.is_raining ? " 🌧️" : "");
+    document.getElementById("weather-badge").classList.add("show");
+
+    // ── Compatibility note ──
+    if (data.compatibility_note) {
+      const cn = document.getElementById("compat-note");
+      cn.textContent = data.compatibility_note;
+      cn.classList.add("show");
+    }
+
+    // ── Outfit cards ──
+    const grid = document.getElementById("outfit-grid");
+    grid.innerHTML = "";
+    const categoryEmoji = { Top:"👕", Bottom:"👖", Outerwear:"🧥", Footwear:"👟", Accessory:"👜" };
+    const categories = ["Top","Bottom","Outerwear","Footwear","Accessory"];
+
+    categories.forEach(cat => {
+      if (!data.outfit[cat]) return;
+      const item = data.outfit[cat];
+
+      /*
+        IMAGE IN OUTFIT CARD:
+        - item.image_filename comes from the DB column clothing_items.image_filename
+        - Put the actual image in:  frontend/images/clothes/
+        - Example: if image_filename = "white_linen_shirt.jpg"
+                   the src will be:   images/clothes/white_linen_shirt.jpg
+        - If no image is set in DB, we show a color emoji placeholder instead.
+      */
+      const imgHtml = item.image_filename
+        ? `<img class="card-img" src="images/clothes/${item.image_filename}" alt="${item.item_name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        + `<div class="card-img-placeholder" style="display:none">${categoryEmoji[cat] || "👗"}</div>`
+        : `<div class="card-img-placeholder">${categoryEmoji[cat] || "👗"}</div>`;
+
+      grid.innerHTML += `
+        <div class="outfit-card">
+          ${imgHtml}
+          <div class="card-body">
+            <div class="cat-label">${cat}</div>
+            <div class="item-name">${item.item_name}</div>
+            <div class="item-color">
+              <span class="color-dot" style="background:${item.color_hex}; width:16px; height:16px;"></span>
+              ${item.color_name}
+            </div>
+            <div style="margin-top:0.4rem">
+              <span class="tag">${item.style_type}</span>
+              <span class="tag">${item.fabric_weight}</span>
+              ${item.is_waterproof ? '<span class="tag">☂ Waterproof</span>' : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    if (!grid.innerHTML) {
+      grid.innerHTML = `<div class="empty-state"><div class="icon">🤔</div>
+        <p>No items found for this combination.<br/>
+        Add more items to your wardrobe or try a different event type.</p></div>`;
+    }
+
+    document.getElementById("outfit-result").classList.add("show");
+    // Scroll to results
+    document.getElementById("weather-badge").scrollIntoView({ behavior: "smooth" });
+
+  } catch (err) {
+    document.getElementById("rec-spinner").classList.remove("show");
+    showAlert("rec-alert", "Server error — make sure Flask is running (python app.py).");
+  }
+}
+
+// Press Enter in city field to trigger recommend
+document.getElementById("rec-city").addEventListener("keydown", e => {
+  if (e.key === "Enter") doRecommend();
+});
+</script>
+</body>
+</html> 

@@ -1,0 +1,66 @@
+/* =============================================================
+   css/auth.css  —  Styles for login.html and signup.html only
+   ============================================================= */
+
+/* ── Full-page layout with background image ── */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;   /* card sits on the right */
+  padding: 2rem;
+
+  /* ----------------------------------------------------------------
+     BACKGROUND IMAGE for login/signup page
+     PUT YOUR IMAGE in:  frontend/images/auth-bg.jpg
+     Replace the gradient below with:
+       background: url('../images/auth-bg.jpg') center/cover no-repeat;
+     Or keep both (overlay on top of image):
+       background: url('../images/auth-bg.jpg') center/cover no-repeat,
+                   linear-gradient(135deg,#2C3E2D 0%,#1A2A1B 100%);
+     ---------------------------------------------------------------- */
+  background:
+    linear-gradient(135deg, rgba(44,62,45,0.88) 0%, rgba(26,42,27,0.94) 100%),
+    /* CHANGE THIS LINE — replace the gradient with your image url:        */
+    /* url('../images/auth-bg.jpg') center/cover no-repeat;                */
+    linear-gradient(135deg, #2C3E2D 0%, #3a5c3b 50%, #1a2a1b 100%);
+}
+
+/* ── Decorative left side text (only on wider screens) ── */
+.auth-brand {
+  flex: 1;
+  color: #fff;
+  padding: 2rem;
+  display: none;
+}
+@media (min-width: 860px) { .auth-brand { display: block; } }
+.auth-brand h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 1rem; }
+.auth-brand h1 span { color: var(--accent2); }
+.auth-brand p  { opacity: 0.75; font-size: 1.05rem; max-width: 380px; line-height: 1.7; }
+
+/* ── White card ── */
+.auth-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  flex-shrink: 0;
+}
+.auth-card h2         { font-size: 1.8rem; margin-bottom: 0.3rem; }
+.auth-card .subtitle  { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem; }
+
+/* ── Switch link (Go to signup / login) ── */
+.switch-link {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.switch-link a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.switch-link a:hover { text-decoration: underline; }
